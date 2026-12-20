@@ -32,15 +32,18 @@ function scrollProgress() {
   return 0;
 }
 
-// Framing of the scene: horizontal shift, the share of the stage width
-// the folder may fill, and how far the camera may move in when the stage
-// is low and wide (the phone layout), so the folder is not left small.
+// Framing of the scene: horizontal and vertical shift, the share of the
+// stage width the folder may fill, and how far the camera may move in
+// when the stage is low and wide (the phone layout), so the folder is
+// not left small. On the phone layout the header lies over the top of
+// the stage, so the scene sits lower and a little further away there:
+// the latch tip stays clear of the header and inside the stage.
 function getLayout() {
-  if (ogMode) return { shiftX: 0.22, fitFraction: 0.46, minFit: 1 };
-  if (captureMode) return { shiftX: 0, fitFraction: 0.82, minFit: 1 };
+  if (ogMode) return { shiftX: 0.22, shiftY: 0, fitFraction: 0.46, minFit: 1 };
+  if (captureMode) return { shiftX: 0, shiftY: 0, fitFraction: 0.82, minFit: 1 };
   return wide.matches
-    ? { shiftX: 0.21, fitFraction: 0.5, minFit: 1 }
-    : { shiftX: 0, fitFraction: 0.9, minFit: 0.8 };
+    ? { shiftX: 0.21, shiftY: 0, fitFraction: 0.5, minFit: 1 }
+    : { shiftX: 0, shiftY: 0.05, fitFraction: 0.9, minFit: 0.875 };
 }
 
 // Mark the section that belongs to the current pose; the CSS fades and

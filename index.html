@@ -100,8 +100,8 @@
             <p class="step">Encrypted</p>
             <h2>Encrypted on disk, not just hidden.</h2>
             <p>
-              The contents live in an AES-256 encrypted APFS sparse image. The key is derived from
-              your password with Argon2id.
+              The contents live in an encrypted disk image created by macOS itself (AES-256, APFS
+              sparse bundle). Its key is sealed with your password through Argon2id.
             </p>
           </div>
           <figure class="still">
@@ -131,7 +131,7 @@
               <li><strong>Auto-lock</strong> on sleep, on screen lock and after idle time.</li>
               <li><strong>Lockout rules</strong> after wrong passwords, configurable.</li>
               <li><strong>Recovery codes</strong> in case the password is lost.</li>
-              <li><strong>Terminal access refused</strong> while the folder is locked.</li>
+              <li><strong>Encrypted at rest:</strong> Terminal or any other tool only sees ciphertext while the folder is locked.</li>
             </ul>
             <p class="actions">
               <a class="button" href="https://github.com/benjaminmue/latchfold/releases/latest">Download for macOS</a>
@@ -145,6 +145,63 @@
       </div>
 
       <div class="details">
+        <section class="block" id="screens" aria-labelledby="screens-title">
+          <div class="block-head">
+            <p class="step">In use</p>
+            <h2 id="screens-title">What you see on your Mac.</h2>
+            <p>Finder and the app's own windows, shown with a demo folder called “Tax 2026”.</p>
+          </div>
+          <div class="shots">
+            <figure class="shot shot-finder">
+              <div class="mat">
+                <img src="/screens/finder-before.webp" width="420" height="180" loading="lazy" decoding="async" alt="Finder in icon view with three ordinary folders: Contracts, Photos and Tax 2026" />
+              </div>
+              <figcaption><strong>Before.</strong> An ordinary folder in Finder.</figcaption>
+            </figure>
+            <figure class="shot shot-menu">
+              <div class="mat">
+                <div class="menu" role="img" aria-label="Drawing of a right-click menu in which the entry Lock with LatchFold… is selected">
+                  <span class="menu-bar"></span>
+                  <span class="menu-bar short"></span>
+                  <span class="menu-bar"></span>
+                  <span class="menu-rule"></span>
+                  <span class="menu-item"><img src="/icon.svg" width="16" height="16" alt="" />Lock with LatchFold…</span>
+                  <span class="menu-rule"></span>
+                  <span class="menu-bar short"></span>
+                </div>
+              </div>
+              <figcaption><strong>Right-click.</strong> The entry in Finder's menu. This one is a drawing, not a screenshot.</figcaption>
+            </figure>
+            <figure class="shot shot-finder">
+              <div class="mat">
+                <img src="/screens/finder-locked.webp" width="420" height="180" loading="lazy" decoding="async" alt="The same Finder view: Tax 2026 is now a single item with the LatchFold icon, a blue folder closed with an amber latch" />
+              </div>
+              <figcaption><strong>Locked.</strong> One item with its own icon, encrypted on disk.</figcaption>
+            </figure>
+            <figure class="shot shot-wizard">
+              <div class="mat">
+                <img src="/screens/wizard-recovery-codes.webp" width="520" height="540" loading="lazy" decoding="async" alt="LatchFold window “Lock Tax 2026”, step 3 of 3: eight one-time recovery codes with the buttons Copy, Save as file and Print, and a ticked box “I have stored the recovery codes”" />
+              </div>
+              <figcaption><strong>Recovery codes.</strong> The last step when locking, here for a demo folder.</figcaption>
+            </figure>
+            <figure class="shot shot-panel">
+              <div class="mat">
+                <img src="/screens/unlock-panel.webp" width="440" height="300" loading="lazy" decoding="async" alt="LatchFold panel “Unlock Tax 2026” with the button Unlock with Touch ID, a password field and the link Use recovery code" />
+              </div>
+              <figcaption><strong>Unlock.</strong> Double-click the locked item, then Touch ID or the password.</figcaption>
+            </figure>
+            <figure class="shot shot-settings">
+              <div class="mat">
+                <picture>
+                  <source media="(max-width: 639px)" srcset="/screens/settings-wrong-password-narrow.webp" width="530" height="190" />
+                  <img src="/screens/settings-wrong-password.webp" width="980" height="312" loading="lazy" decoding="async" alt="LatchFold settings, section Wrong password, rule Custom: after 3 wrong passwords block for 15 minutes, then for 1 hour, then for 1 day" />
+                </picture>
+              </div>
+              <figcaption><strong>Settings.</strong> Your own stages for what happens after wrong passwords.</figcaption>
+            </figure>
+          </div>
+        </section>
+
         <section class="block" id="features" aria-labelledby="features-title">
           <div class="block-head">
             <p class="step">Features</p>
@@ -379,6 +436,7 @@
           <span>LatchFold</span>
         </a>
         <nav aria-label="Footer">
+          <a href="#screens">Screenshots</a>
           <a href="#features">Features</a>
           <a href="#how">How it works</a>
           <a href="#security">Security model</a>

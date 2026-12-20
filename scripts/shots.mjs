@@ -1,8 +1,11 @@
 // Screenshot and asset helper. Usage (with `vite preview` running):
 //   node scripts/shots.mjs assets http://localhost:4318/   -> public/stills/*.webp, public/og.png, icon PNGs
-//   node scripts/shots.mjs hq     http://localhost:4318/   -> hq-shots/* (screenshots, video, checks.json)
+//   node scripts/shots.mjs hq     http://localhost:4318/   -> review screenshots, video, checks.json
+//   node scripts/shots.mjs screens http://localhost:4318/  -> review screenshots of the screenshots section only
 //   node scripts/shots.mjs perf   http://localhost:4318/   -> frame rate and transfer size only
 // A third argument names the served build folder if it is not dist/.
+// Review output never goes into the repository: it is written to
+// ../latchfold-site-review/hq-shots, or to $LATCHFOLD_REVIEW_DIR/hq-shots.
 // Chromium renders with the machine's GPU (ANGLE on Metal). Add --software
 // for the SwiftShader software renderer, which is what a machine without
 // a GPU would use; it is much slower and leaves a few stray pixels.
@@ -14,6 +17,7 @@ import { chromium } from 'playwright';
 import { MOTION_FRAMES, timelineFraction } from '../src/timeline.js';
 
 const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
+const reviewDir = process.env.LATCHFOLD_REVIEW_DIR || join(rootDir, '..', 'latchfold-site-review');
 const args = process.argv.slice(2).filter((arg) => !arg.startsWith('--'));
 const software = process.argv.includes('--software');
 const [mode = 'hq', baseUrl = 'http://localhost:4318/', distDir = join(rootDir, 'dist')] = args;
@@ -235,6 +239,33 @@ async function fallbacks(browser, outDir) {
   }
 }
 
+// The screenshots section: every picture loaded and decoded, no lazy
+// image left out of the capture.
+async function screens(browser, outDir) {
+  for (const name of Object.keys(SIZES)) {
+    for (const scheme of ['light', 'dark']) {
+      const label = `screens-${name}-${scheme}`;
+      const context = await browser.newContext(contextOptions(name, { colorScheme: scheme }));
+      const page = await context.newPage();
+      watch(page, label);
+      await page.goto(baseUrl);
+      const section = page.locator('#screens');
+      await section.scrollIntoViewIfNeeded();
+      const broken = await section.locator('img').evaluateAll((images) => Promise.all(images.map(async (img) => {
+        img.loading = 'eager';
+        await img.decode().catch(() => {});
+        return img.naturalWidth > 0 ? null : img.currentSrc || img.src;
+      })));
+      for (const src of broken.filter(Boolean)) {
+        problems.push({ label, type: 'check', text: `image did not load: ${src}` });
+      }
+      await page.waitForTimeout(300);
+      await section.screenshot({ path: join(outDir, `${label}.png`) });
+      await context.close();
+    }
+  }
+}
+
 async function video(browser, outDir) {
   const tmp = join(outDir, 'video-tmp');
   await rm(tmp, { recursive: true, force: true });
@@ -330,11 +361,17 @@ async function performance(browser) {
   }
 }
 
-async function hq(browser) {
-  const outDir = join(rootDir, 'hq-shots');
+async function reviewOutDir() {
+  const outDir = join(reviewDir, 'hq-shots');
   await mkdir(outDir, { recursive: true });
+  return outDir;
+}
+
+async function hq(browser) {
+  const outDir = await reviewOutDir();
   await beatsAndMotion(browser, outDir);
   await fallbacks(browser, outDir);
+  await screens(browser, outDir);
   await video(browser, outDir);
   await performance(browser);
   await writeFile(join(outDir, 'checks.json'), `${JSON.stringify(checks, null, 2)}\n`);
@@ -348,6 +385,7 @@ const browser = await chromium.launch({
 });
 try {
   if (mode === 'assets') await assets(browser);
+  else if (mode === 'screens') await screens(browser, await reviewOutDir());
   else if (mode === 'perf') {
     await performance(browser);
     console.log(JSON.stringify(checks, null, 2));

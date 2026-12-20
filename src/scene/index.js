@@ -150,11 +150,12 @@ export function createScene(container, { getLayout, still = false, lowPower = fa
     const w = container.clientWidth;
     const h = container.clientHeight;
     if (!w || !h) return;
-    const { shiftX, fitFraction, minFit } = getLayout();
+    const { shiftX, shiftY, fitFraction, minFit } = getLayout();
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    // Shift the scene to the side on wide layouts so the text column stays free.
-    if (shiftX) camera.setViewOffset(w, h, -shiftX * w, 0, w, h);
+    // Shift the scene to the side on wide layouts so the text column stays
+    // free, and down on the phone layout to clear the header.
+    if (shiftX || shiftY) camera.setViewOffset(w, h, -shiftX * w, -shiftY * h, w, h);
     else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     const visibleHeight = 2 * BASE_DISTANCE * Math.tan((FOV * Math.PI) / 360);

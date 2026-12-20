@@ -1,5 +1,7 @@
 node_modules/
 dist/
-poc-shots/video-tmp/
-hq-shots/video-tmp/
+# Review screenshots and videos live outside the repository
+# (../latchfold-site-review); these entries only catch stray copies.
+poc-shots/
+hq-shots/
 .DS_Store
