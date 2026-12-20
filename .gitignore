@@ -1,4 +1,5 @@
 node_modules/
 dist/
 poc-shots/video-tmp/
+hq-shots/video-tmp/
 .DS_Store

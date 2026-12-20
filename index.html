@@ -3,133 +3,395 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LatchFold: lock a folder with a password</title>
+    <title>LatchFold: lock a folder on your Mac with a password</title>
     <meta
       name="description"
       content="LatchFold locks a folder on your Mac with a password. AES-256 encrypted, unlock with Touch ID, free and open source."
     />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1c" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://latchfold.bebamu.ch/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LatchFold" />
+    <meta property="og:title" content="LatchFold: lock a folder on your Mac with a password" />
+    <meta
+      property="og:description"
+      content="Right-click a folder in Finder, set a password, done. AES-256 encrypted, unlock with Touch ID, free and open source."
+    />
+    <meta property="og:url" content="https://latchfold.bebamu.ch/" />
+    <meta property="og:image" content="https://latchfold.bebamu.ch/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A blue folder closed with an amber latch and a padlock, next to the LatchFold name" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LatchFold: lock a folder on your Mac with a password" />
+    <meta
+      name="twitter:description"
+      content="Right-click a folder in Finder, set a password, done. AES-256 encrypted, unlock with Touch ID, free and open source."
+    />
+    <meta name="twitter:image" content="https://latchfold.bebamu.ch/og.png" />
+    <meta name="twitter:image:alt" content="A blue folder closed with an amber latch and a padlock, next to the LatchFold name" />
+
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-    <script>
-      // Decide before first paint whether the 3D stage is used, so the
-      // layout does not jump. Without this class the page is a plain
-      // static layout with one still image per section.
-      (function () {
-        var still = /[?&]still=\d/.test(location.search);
-        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var webgl = false;
-        try {
-          var c = document.createElement('canvas');
-          webgl = !!(c.getContext('webgl2') || c.getContext('webgl'));
-        } catch (e) {}
-        var root = document.documentElement;
-        if (webgl && (still || !reduced)) root.classList.add('mode-3d');
-        if (still) root.classList.add('capture');
-      })();
-    </script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script vite-ignore src="./boot.js"></script>
     <link rel="stylesheet" href="/src/style.css" />
   </head>
-  <body>
+  <body id="top">
+    <a class="skip-link" href="#content">Skip to content</a>
+
     <header class="site-header">
       <a class="brand" href="#top">
         <img src="/icon.svg" width="28" height="28" alt="" />
         <span>LatchFold</span>
       </a>
-      <nav>
-        <a href="#">GitHub</a>
-        <a class="button small" href="#">Download</a>
+      <nav aria-label="Main">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#how">How it works</a>
+        <a class="nav-link" href="#security">Security</a>
+        <a class="nav-link nav-github" href="https://github.com/benjaminmue/latchfold">GitHub</a>
+        <a class="button small" href="https://github.com/benjaminmue/latchfold/releases/latest">Download</a>
       </nav>
     </header>
 
-    <div class="stage" id="stage" aria-hidden="true">
-      <img class="stage-placeholder" src="/stills/beat-1.png" alt="" />
-    </div>
-
-    <main id="top">
-      <section class="beat" data-beat="0">
-        <div class="copy">
-          <h1>Lock a folder with a password.</h1>
-          <p class="lead">
-            LatchFold turns any folder on your Mac into one encrypted item. Open it again with your
-            password or Touch ID.
-          </p>
-          <p class="actions">
-            <a class="button" href="#">Download for macOS</a>
-            <a class="button secondary" href="#">View on GitHub</a>
-          </p>
-          <p class="note">Free and open source. MIT licence.</p>
+    <main id="content">
+      <div class="story" id="story">
+        <div class="stage" id="stage" aria-hidden="true">
+          <img class="stage-placeholder" src="/stills/beat-1.webp" alt="" />
         </div>
-        <figure class="still">
-          <img src="/stills/beat-1.png" width="960" height="720" alt="An open blue folder with paper sheets, its amber latch folded back" />
-        </figure>
-      </section>
 
-      <section class="beat" data-beat="1">
-        <div class="copy">
-          <p class="step">Lock</p>
-          <h2>Right-click → Lock with LatchFold…</h2>
-          <p>
-            Pick a folder in Finder, set a password and save your recovery codes. The folder becomes
-            a single locked item with a lock icon.
-          </p>
-        </div>
-        <figure class="still">
-          <img src="/stills/beat-2.png" width="960" height="720" loading="lazy" alt="The folder closed, the amber latch down and a padlock clicked shut on it" />
-        </figure>
-      </section>
+        <section class="beat" data-beat="0">
+          <div class="copy">
+            <h1>Lock a folder with a password.</h1>
+            <p class="lead">
+              LatchFold turns any folder on your Mac into one encrypted item. Open it again with
+              your password or Touch ID.
+            </p>
+            <p class="actions">
+              <a class="button" href="https://github.com/benjaminmue/latchfold/releases/latest">Download for macOS</a>
+              <a class="button secondary" href="https://github.com/benjaminmue/latchfold">View on GitHub</a>
+            </p>
+            <p class="note">Free and open source. MIT licence. macOS 14 or later.</p>
+          </div>
+          <figure class="still">
+            <img src="/stills/beat-1.webp" width="1440" height="1080" alt="An open blue folder with paper sheets, its amber latch folded back" />
+          </figure>
+        </section>
 
-      <section class="beat" data-beat="2">
-        <div class="copy">
-          <p class="step">Encrypted</p>
-          <h2>Encrypted on disk, not just hidden.</h2>
-          <p>
-            The contents live in an AES-256 encrypted APFS sparse image. The key is derived from
-            your password with Argon2id.
-          </p>
-        </div>
-        <figure class="still">
-          <img src="/stills/beat-3.png" width="960" height="720" loading="lazy" alt="The locked folder with its padlock and an AES-256 plate on the front" />
-        </figure>
-      </section>
+        <section class="beat" data-beat="1">
+          <div class="copy">
+            <p class="step">Lock</p>
+            <h2>Right-click → Lock with LatchFold…</h2>
+            <p>
+              Pick a folder in Finder, set a password and save your recovery codes. The folder
+              becomes a single locked item with a lock icon.
+            </p>
+          </div>
+          <figure class="still">
+            <img src="/stills/beat-2.webp" width="1440" height="1080" loading="lazy" alt="The folder closed, the amber latch down and a padlock clicked shut through its staple" />
+          </figure>
+        </section>
 
-      <section class="beat" data-beat="3">
-        <div class="copy">
-          <p class="step">Unlock</p>
-          <h2>Double-click. Touch ID. Open.</h2>
-          <p>
-            Double-click the locked item and confirm with Touch ID or your password. The folder
-            opens in Finder like any other. The Touch ID key is protected by the Secure Enclave.
-          </p>
-        </div>
-        <figure class="still">
-          <img src="/stills/beat-4.png" width="960" height="720" loading="lazy" alt="The folder open again, with a confirmed Touch ID button on the front" />
-        </figure>
-      </section>
+        <section class="beat" data-beat="2">
+          <div class="copy">
+            <p class="step">Encrypted</p>
+            <h2>Encrypted on disk, not just hidden.</h2>
+            <p>
+              The contents live in an AES-256 encrypted APFS sparse image. The key is derived from
+              your password with Argon2id.
+            </p>
+          </div>
+          <figure class="still">
+            <img src="/stills/beat-3.webp" width="1440" height="1080" loading="lazy" alt="The locked folder with its padlock and an AES-256 plate on the front" />
+          </figure>
+        </section>
 
-      <section class="beat" data-beat="4">
-        <div class="copy">
-          <p class="step">Settings</p>
-          <h2>Locks itself again.</h2>
-          <ul class="features">
-            <li><strong>Auto-lock</strong> on sleep, on screen lock and after idle time.</li>
-            <li><strong>Lockout rules</strong> after wrong passwords, configurable.</li>
-            <li><strong>Recovery codes</strong> in case the password is lost.</li>
-            <li><strong>Terminal access refused</strong> while the folder is locked.</li>
+        <section class="beat" data-beat="3">
+          <div class="copy">
+            <p class="step">Unlock</p>
+            <h2>Double-click. Touch ID. Open.</h2>
+            <p>
+              Double-click the locked item and confirm with Touch ID or your password. The folder
+              opens in Finder like any other. The Touch ID key is protected by the Secure Enclave.
+            </p>
+          </div>
+          <figure class="still">
+            <img src="/stills/beat-4.webp" width="1440" height="1080" loading="lazy" alt="The folder open again, with a confirmed Touch ID button on the front" />
+          </figure>
+        </section>
+
+        <section class="beat" data-beat="4">
+          <div class="copy">
+            <p class="step">Settings</p>
+            <h2>Locks itself again.</h2>
+            <ul class="features">
+              <li><strong>Auto-lock</strong> on sleep, on screen lock and after idle time.</li>
+              <li><strong>Lockout rules</strong> after wrong passwords, configurable.</li>
+              <li><strong>Recovery codes</strong> in case the password is lost.</li>
+              <li><strong>Terminal access refused</strong> while the folder is locked.</li>
+            </ul>
+            <p class="actions">
+              <a class="button" href="https://github.com/benjaminmue/latchfold/releases/latest">Download for macOS</a>
+              <a class="button secondary" href="https://github.com/benjaminmue/latchfold">Source on GitHub</a>
+            </p>
+          </div>
+          <figure class="still">
+            <img src="/stills/beat-5.webp" width="1440" height="1080" loading="lazy" alt="The open folder at rest, seen from further away" />
+          </figure>
+        </section>
+      </div>
+
+      <div class="details">
+        <section class="block" id="features" aria-labelledby="features-title">
+          <div class="block-head">
+            <p class="step">Features</p>
+            <h2 id="features-title">One job, done properly.</h2>
+            <p>LatchFold protects folders. Nothing else is bundled with it.</p>
+          </div>
+          <ul class="grid">
+            <li>
+              <h3>Finder integration</h3>
+              <p>
+                Right-click a folder and choose “Lock with LatchFold…”. A locked folder is one item
+                with a locked-folder icon, an unlocked one carries a green badge. Lock now, Change
+                password, New recovery codes and Remove protection are in the same menu.
+              </p>
+            </li>
+            <li>
+              <h3>Unlock in place</h3>
+              <p>
+                Opening a locked folder shows a small unlock panel. After Touch ID or the password
+                its contents appear at the folder's own location, with the same name and path.
+              </p>
+            </li>
+            <li>
+              <h3>Touch ID</h3>
+              <p>Optional and enabled per folder. Backed by the Secure Enclave.</p>
+            </li>
+            <li>
+              <h3>Recovery codes</h3>
+              <p>Each folder gets 8 one-time recovery codes when it is locked.</p>
+            </li>
+            <li>
+              <h3>Wrong-password policy</h3>
+              <p>
+                Every failed attempt shows how many tries are left. Choose Standard (5 tries, then
+                1 hour), Escalating or your own stages. Destroying the folder after too many
+                failures is possible, irreversible and off by default.
+              </p>
+            </li>
+            <li>
+              <h3>Auto-lock</h3>
+              <p>
+                Always on sleep, screen lock, restart and logout. Also after a set number of
+                minutes once no Finder window shows the folder and no app has a file in it open.
+              </p>
+            </li>
+            <li>
+              <h3>Protected settings</h3>
+              <p>
+                The settings window asks for the app password or Touch ID. It lists all locked
+                folders and holds the policy, auto-lock and security options.
+              </p>
+            </li>
+            <li>
+              <h3>Updates <span class="tag">planned</span></h3>
+              <p>
+                Self-update from GitHub Releases with a signed appcast. Not part of the app yet.
+              </p>
+            </li>
           </ul>
+        </section>
+
+        <section class="block" id="how" aria-labelledby="how-title">
+          <div class="block-head">
+            <p class="step">How it works</p>
+            <h2 id="how-title">Four steps, all in Finder.</h2>
+          </div>
+          <ol class="steps">
+            <li>
+              <h3>Choose the folder</h3>
+              <p>Right-click a folder in Finder and choose “Lock with LatchFold…”.</p>
+            </li>
+            <li>
+              <h3>Set a password</h3>
+              <p>
+                At least 12 characters, saved in your password manager. Optionally allow Touch ID
+                for this folder.
+              </p>
+            </li>
+            <li>
+              <h3>Keep the recovery codes</h3>
+              <p>Store the 8 one-time recovery codes somewhere safe.</p>
+            </li>
+            <li>
+              <h3>Done</h3>
+              <p>
+                The folder is encrypted and shows the locked-folder icon. Double-click it to unlock
+                with Touch ID or the password.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="block" id="security" aria-labelledby="security-title">
+          <div class="block-head">
+            <p class="step">Security model</p>
+            <h2 id="security-title">What protects your files.</h2>
+            <p>
+              The short version. The full text is in the
+              <a href="https://github.com/benjaminmue/latchfold#security-model">README</a>.
+            </p>
+          </div>
+          <ul class="facts">
+            <li>
+              <strong>Encryption by macOS.</strong> Contents live in an encrypted disk image created
+              by macOS itself (AES-256, APFS sparse bundle). LatchFold does not implement its own
+              file encryption.
+            </li>
+            <li>
+              <strong>A random folder key.</strong> The image is opened with a random 256-bit key
+              that is never written to disk in plain form. It is stored in key slots sealed with
+              AES-256-GCM.
+            </li>
+            <li>
+              <strong>Password slot.</strong> One slot is sealed with a key derived from your
+              password with Argon2id (256 MiB memory, 3 passes). Each recovery code has its own
+              slot.
+            </li>
+            <li>
+              <strong>Touch ID slot.</strong> The folder key is wrapped to a key that lives in the
+              Secure Enclave and is bound to the enrolled fingerprints. Adding or removing a
+              fingerprint invalidates that slot; the password still works.
+            </li>
+            <li>
+              <strong>No stored password.</strong> The password is never stored, neither in plain
+              text nor in any form that can be decrypted from the app's configuration.
+            </li>
+            <li>
+              <strong>Encrypted configuration.</strong> Folder list, attempt counters and settings
+              are encrypted with a key bound to this Mac's Secure Enclave.
+            </li>
+            <li>
+              <strong>Crash-safe locking.</strong> The original folder is removed only after every
+              file in the encrypted copy has been verified by count, size and SHA-256.
+            </li>
+            <li>
+              <strong>Ciphertext at rest.</strong> Terminal or any other tool only sees ciphertext
+              while the folder is locked.
+            </li>
+          </ul>
+        </section>
+
+        <section class="block" id="limits" aria-labelledby="limits-title">
+          <div class="block-head">
+            <p class="step">Limits</p>
+            <h2 id="limits-title">What LatchFold cannot do.</h2>
+            <p>Read this before you trust it with something important.</p>
+          </div>
+          <ul class="facts">
+            <li>
+              <strong>Lockouts only apply inside LatchFold.</strong> Someone who copies the
+              encrypted folder can attack it offline, without lockouts. A long, random password
+              from a password manager is what protects you then.
+            </li>
+            <li>
+              <strong>An unlocked folder is readable</strong> by anything running under your user
+              account until it locks again.
+            </li>
+            <li>
+              <strong>No password and no recovery codes means no data.</strong> There is no back
+              door and no reset.
+            </li>
+            <li>
+              <strong>An unlocked folder is a mounted volume.</strong> Finder shows “Eject” and
+              “Erase Disk…” for it. Eject is safe and locks the folder. Erase Disk deletes its
+              contents for good.
+            </li>
+            <li>
+              <strong>Finder may redraw late.</strong> After a lock or unlock the icon or badge can
+              be missing in an open Finder window until the view reloads. The folder's state is
+              correct the whole time.
+            </li>
+            <li>
+              <strong>Cloud folders.</strong> In iCloud Drive, Dropbox, OneDrive or Google Drive a
+              sync client may upload files while a folder is unlocked. LatchFold detects these
+              locations and warns before locking.
+            </li>
+            <li>
+              <strong>Size on disk.</strong> A locked folder is never smaller than about 5 MB on
+              disk.
+            </li>
+          </ul>
+        </section>
+
+        <section class="block" id="install" aria-labelledby="install-title">
+          <div class="block-head">
+            <p class="step">Install</p>
+            <h2 id="install-title">Requirements and first launch.</h2>
+          </div>
+          <div class="install">
+            <dl class="requirements">
+              <div>
+                <dt>System</dt>
+                <dd>macOS 14 or later.</dd>
+              </div>
+              <div>
+                <dt>Touch ID</dt>
+                <dd>Needs a Mac with a Secure Enclave: Apple silicon, or Intel with a T2 chip.</dd>
+              </div>
+              <div>
+                <dt>Price</dt>
+                <dd>Free and open source, MIT licence.</dd>
+              </div>
+            </dl>
+            <div class="notice">
+              <h3>Not notarized yet</h3>
+              <p>
+                Builds are ad-hoc signed, because there is no Apple Developer account behind the
+                project so far. macOS therefore blocks the first launch. To open the app anyway:
+              </p>
+              <ul>
+                <li>
+                  Right-click the app and choose Open. If macOS offers no Open button, go to System
+                  Settings › Privacy &amp; Security and choose Open Anyway.
+                </li>
+                <li>Or remove the quarantine attribute in Terminal:</li>
+              </ul>
+              <pre tabindex="0"><code>xattr -dr com.apple.quarantine /Applications/LatchFold.app</code></pre>
+            </div>
+          </div>
           <p class="actions">
-            <a class="button" href="#">Download for macOS</a>
-            <a class="button secondary" href="#">Source on GitHub</a>
+            <a class="button" href="https://github.com/benjaminmue/latchfold/releases/latest">Download for macOS</a>
+            <a class="button secondary" href="https://github.com/benjaminmue/latchfold">Source on GitHub</a>
           </p>
-        </div>
-        <figure class="still">
-          <img src="/stills/beat-5.png" width="960" height="720" loading="lazy" alt="The open folder at rest, seen from further away" />
-        </figure>
-      </section>
+        </section>
+      </div>
     </main>
 
     <footer class="site-footer">
-      <span>LatchFold. MIT licence.</span>
-      <a href="#">GitHub</a>
+      <div class="footer-main">
+        <a class="brand" href="#top">
+          <img src="/icon.svg" width="24" height="24" alt="" />
+          <span>LatchFold</span>
+        </a>
+        <nav aria-label="Footer">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#security">Security model</a>
+          <a href="#limits">Limits</a>
+          <a href="#install">Install</a>
+          <a href="https://github.com/benjaminmue/latchfold">GitHub</a>
+          <a href="https://github.com/benjaminmue/latchfold/releases/latest">Releases</a>
+        </nav>
+      </div>
+      <p class="legal">
+        © 2026 Benjamin Müller. MIT licence. LatchFold is an independent project and not affiliated
+        with Apple. Mac, macOS, Finder and Touch ID are trademarks of Apple Inc.
+      </p>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

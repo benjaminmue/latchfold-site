@@ -1,22 +1,31 @@
 :root {
   --bg: #f5f5f7;
+  --surface: #ffffff;
   --fg: #1d1d1f;
-  --muted: #6e6e73;
+  --muted: #5f5f66;
   --line: #d2d2d7;
+  --link: #1f5fa8;
   --button-bg: #1d1d1f;
   --button-fg: #ffffff;
+  --code-bg: #e9e9ee;
+  --focus: #1f6fd0;
   --stage-height: 42svh;
+  --gutter: clamp(1.5rem, 7vw, 7rem);
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #1a1a1c;
+    --surface: #222225;
     --fg: #f5f5f7;
-    --muted: #a1a1a6;
+    --muted: #a8a8ae;
     --line: #3a3a3d;
+    --link: #8cc0f5;
     --button-bg: #f5f5f7;
     --button-fg: #1d1d1f;
+    --code-bg: #2c2c30;
+    --focus: #6cb2f2;
   }
 }
 
@@ -32,6 +41,8 @@ html {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
@@ -48,6 +59,28 @@ img {
   display: block;
 }
 
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--button-bg);
+  color: var(--button-fg);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 /* Header ------------------------------------------------------------ */
 
 .site-header {
@@ -57,7 +90,8 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1rem clamp(1.25rem, 7vw, 7rem);
+  gap: 1rem;
+  padding: 1rem var(--gutter);
 }
 
 .brand {
@@ -71,16 +105,22 @@ img {
 .site-header nav {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
   font-size: 0.88rem;
 }
 
-.site-header nav a:not(.button) {
+.nav-link {
+  display: none;
+  padding: 0.4rem 0;
   text-decoration: none;
   color: var(--muted);
 }
 
-.site-header nav a:not(.button):hover {
+.nav-link.nav-github {
+  display: inline;
+}
+
+.nav-link:hover {
   color: var(--fg);
 }
 
@@ -97,6 +137,11 @@ img {
   font-size: 0.94rem;
   text-decoration: none;
   white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.button:hover {
+  opacity: 0.85;
 }
 
 .button.secondary {
@@ -105,18 +150,21 @@ img {
   border-color: var(--line);
 }
 
+.button.secondary:hover {
+  opacity: 1;
+  border-color: var(--muted);
+}
+
 .button.small {
   padding: 0.4rem 0.95rem;
   font-size: 0.82rem;
 }
 
-.button:focus-visible,
-a:focus-visible {
-  outline: 2px solid #3e8ede;
-  outline-offset: 3px;
+.button:focus-visible {
+  border-radius: 999px;
 }
 
-/* Sections (base = static fallback layout, mobile first) --------------- */
+/* Story sections (base = static fallback layout, mobile first) --------- */
 
 .beat {
   display: flex;
@@ -125,7 +173,7 @@ a:focus-visible {
   padding: 3.5rem 1.5rem;
 }
 
-.beat:first-child {
+.beat:first-of-type {
   padding-top: 5rem;
 }
 
@@ -134,7 +182,8 @@ a:focus-visible {
 }
 
 h1,
-h2 {
+h2,
+h3 {
   margin: 0 0 1rem;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-weight: 700;
@@ -151,6 +200,13 @@ h2 {
   font-size: clamp(1.8rem, 3.6vw, 2.7rem);
 }
 
+h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
 .copy p,
 .features {
   margin: 0 0 1.25rem;
@@ -162,6 +218,8 @@ h2 {
 }
 
 .step {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -190,7 +248,8 @@ h2 {
   border-bottom: 1px solid var(--line);
 }
 
-.features strong {
+.features strong,
+.facts strong {
   color: var(--fg);
   font-weight: 600;
 }
@@ -198,19 +257,6 @@ h2 {
 .still {
   margin: 0;
   max-width: 30rem;
-}
-
-.site-footer {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.25rem clamp(1.25rem, 7vw, 7rem);
-  border-top: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--muted);
-  font-size: 0.82rem;
 }
 
 /* Stage: hidden unless the 3D mode is active ---------------------------- */
@@ -260,20 +306,259 @@ h2 {
   padding: 2.25rem 1.5rem 3rem;
 }
 
-/* Wide layout ---------------------------------------------------------- */
+/* Text reveal in step with the beats (3D mode only, switched on by JS). */
+
+.reveal .beat .copy > * {
+  opacity: 0.22;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal .beat.is-active .copy > * {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal .beat.is-active .copy > :nth-child(2) {
+  transition-delay: 0.06s;
+}
+
+.reveal .beat.is-active .copy > :nth-child(3) {
+  transition-delay: 0.12s;
+}
+
+.reveal .beat.is-active .copy > :nth-child(n + 4) {
+  transition-delay: 0.18s;
+}
+
+/* Sections below the story ---------------------------------------------- */
+
+.details {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+
+.block {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.block + .block {
+  border-top: 1px solid var(--line);
+}
+
+.block-head {
+  max-width: 38rem;
+  margin-bottom: 2.25rem;
+}
+
+.block-head p:not(.step) {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.block p a:not(.button),
+.block li a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+.grid,
+.steps,
+.facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.75rem 2.5rem;
+}
+
+.grid p,
+.steps p,
+.facts li,
+.notice p,
+.notice li,
+.requirements dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.grid li,
+.facts li {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  vertical-align: 0.1em;
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  counter-increment: step;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+
+.steps li::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.install {
+  display: grid;
+  gap: 2rem 2.5rem;
+}
+
+/* Let the code line scroll inside its box instead of widening the page. */
+.install > * {
+  min-width: 0;
+}
+
+.requirements {
+  margin: 0;
+}
+
+.requirements div {
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.requirements dt {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.requirements dd {
+  margin: 0.15rem 0 0;
+}
+
+.notice {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.notice ul {
+  margin: 0.9rem 0;
+  padding-left: 1.1rem;
+}
+
+.notice li + li {
+  margin-top: 0.4rem;
+}
+
+pre {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  background: var(--code-bg);
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* Footer ---------------------------------------------------------------- */
+
+.site-footer {
+  position: relative;
+  z-index: 2;
+  padding: 2.25rem var(--gutter) 2.5rem;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.footer-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.site-footer .brand {
+  color: var(--fg);
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+}
+
+.site-footer nav a {
+  padding: 0.25rem 0;
+  text-decoration: none;
+}
+
+.site-footer nav a:hover {
+  color: var(--fg);
+}
+
+.legal {
+  max-width: 46rem;
+  margin: 1.5rem 0 0;
+  font-size: 0.78rem;
+}
+
+/* Medium and wide layouts ------------------------------------------------ */
+
+@media (min-width: 640px) {
+  .grid,
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (min-width: 900px) {
+  .nav-link {
+    display: inline;
+  }
+
   .beat,
   .mode-3d .beat {
     display: grid;
     grid-template-columns: minmax(0, 44fr) 56fr;
     align-items: center;
     gap: 0;
-    padding: 5rem 0 5rem clamp(1.5rem, 7vw, 7rem);
+    padding: 5rem 0 5rem var(--gutter);
   }
 
   /* Full-height sections only when the pinned canvas fills the right side. */
   .mode-3d .beat {
+    position: relative;
+    z-index: 1;
     min-height: 100vh;
   }
 
@@ -295,20 +580,36 @@ h2 {
     pointer-events: none;
   }
 
-  .mode-3d main {
-    position: relative;
-    z-index: 1;
-  }
-
   .stage-placeholder {
     left: 44%;
     width: 52%;
+  }
+
+  .block {
+    padding: 6rem var(--gutter);
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .install {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
   }
 }
 
 /* Capture mode (?still=N): only the canvas, fixed size, for the stills. */
 
-.capture body > :not(.stage) {
+.capture .site-header,
+.capture .skip-link,
+.capture .beat,
+.capture .details,
+.capture .site-footer {
   display: none;
 }
 
@@ -330,4 +631,63 @@ h2 {
 
 .capture .stage-placeholder {
   display: none;
+}
+
+/* Social card (?still=og): 1200 x 630, scene on the right, text on the left. */
+
+.capture-og,
+.capture-og body {
+  background: var(--bg);
+}
+
+.capture-og .stage,
+.capture-og.mode-3d .stage {
+  width: 1200px;
+  height: 630px;
+}
+
+.og-card {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 560px;
+  height: 630px;
+  padding: 0 0 0 72px;
+}
+
+.og-card .brand {
+  margin-bottom: 2.2rem;
+  font-size: 1.5rem;
+}
+
+.og-card .brand img {
+  width: 44px;
+  height: 44px;
+}
+
+.og-card h1 {
+  font-size: 3.6rem;
+}
+
+.og-card .lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .site-header nav,
+  .actions,
+  .skip-link {
+    display: none;
+  }
 }
