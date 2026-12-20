@@ -79,7 +79,9 @@ async function poc(browser) {
     }
     // In-between frames to check the motion itself (desktop only).
     if (name === 'desktop') {
-      for (const t of [0.55, 0.8, 1.5, 2.55, 2.78]) {
+      // Latch swing, padlock arriving, shackle open, click, plate, Touch ID
+      // half and full, unclick, padlock leaving, latch lifting.
+      for (const t of [0.62, 0.82, 0.9, 0.925, 1.45, 2.46, 2.59, 2.64, 2.72, 2.84]) {
         await scrollToBeat(page, t);
         await page.waitForTimeout(1300);
         await page.screenshot({ path: join(outDir, `desktop-mid-${t.toFixed(2)}.png`) });
@@ -88,16 +90,18 @@ async function poc(browser) {
     await context.close();
   }
 
-  // Dark colour scheme, one frame.
+  // Dark colour scheme: lock, encrypted and Touch ID frames.
   {
     const context = await browser.newContext({ viewport: sizes.desktop, colorScheme: 'dark' });
     const page = await context.newPage();
     watch(page, 'dark');
     await page.goto(baseUrl);
     await waitForScene(page);
-    await scrollToBeat(page, 1);
-    await page.waitForTimeout(1300);
-    await page.screenshot({ path: join(outDir, 'desktop-dark-2-lock.png') });
+    for (const [t, name] of [[1, '2-lock'], [2, '3-encrypted'], [2.59, 'mid-2.59']]) {
+      await scrollToBeat(page, t);
+      await page.waitForTimeout(1300);
+      await page.screenshot({ path: join(outDir, `desktop-dark-${name}.png`) });
+    }
     await context.close();
   }
 
