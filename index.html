@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LatchFold: lock a folder with a password</title>
+    <meta
+      name="description"
+      content="LatchFold locks a folder on your Mac with a password. AES-256 encrypted, unlock with Touch ID, free and open source."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      // Decide before first paint whether the 3D stage is used, so the
+      // layout does not jump. Without this class the page is a plain
+      // static layout with one still image per section.
+      (function () {
+        var still = /[?&]still=\d/.test(location.search);
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var webgl = false;
+        try {
+          var c = document.createElement('canvas');
+          webgl = !!(c.getContext('webgl2') || c.getContext('webgl'));
+        } catch (e) {}
+        var root = document.documentElement;
+        if (webgl && (still || !reduced)) root.classList.add('mode-3d');
+        if (still) root.classList.add('capture');
+      })();
+    </script>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top">
+        <img src="/icon.svg" width="28" height="28" alt="" />
+        <span>LatchFold</span>
+      </a>
+      <nav>
+        <a href="#">GitHub</a>
+        <a class="button small" href="#">Download</a>
+      </nav>
+    </header>
+
+    <div class="stage" id="stage" aria-hidden="true">
+      <img class="stage-placeholder" src="/stills/beat-1.png" alt="" />
+    </div>
+
+    <main id="top">
+      <section class="beat" data-beat="0">
+        <div class="copy">
+          <h1>Lock a folder with a password.</h1>
+          <p class="lead">
+            LatchFold turns any folder on your Mac into one encrypted item. Open it again with your
+            password or Touch ID.
+          </p>
+          <p class="actions">
+            <a class="button" href="#">Download for macOS</a>
+            <a class="button secondary" href="#">View on GitHub</a>
+          </p>
+          <p class="note">Free and open source. MIT licence.</p>
+        </div>
+        <figure class="still">
+          <img src="/stills/beat-1.png" width="960" height="720" alt="An open blue folder with paper sheets and a raised amber latch" />
+        </figure>
+      </section>
+
+      <section class="beat" data-beat="1">
+        <div class="copy">
+          <p class="step">Lock</p>
+          <h2>Right-click → Lock with LatchFold…</h2>
+          <p>
+            Pick a folder in Finder, set a password and save your recovery codes. The folder becomes
+            a single locked item with a lock icon.
+          </p>
+        </div>
+        <figure class="still">
+          <img src="/stills/beat-2.png" width="960" height="720" loading="lazy" alt="The folder closed, the amber latch snapped shut over the front" />
+        </figure>
+      </section>
+
+      <section class="beat" data-beat="2">
+        <div class="copy">
+          <p class="step">Encrypted</p>
+          <h2>Encrypted on disk, not just hidden.</h2>
+          <p>
+            The contents live in an AES-256 encrypted APFS sparse image. The key is derived from
+            your password with Argon2id.
+          </p>
+        </div>
+        <figure class="still">
+          <img src="/stills/beat-3.png" width="960" height="720" loading="lazy" alt="The back of the closed folder, labelled AES-256 and Argon2id" />
+        </figure>
+      </section>
+
+      <section class="beat" data-beat="3">
+        <div class="copy">
+          <p class="step">Unlock</p>
+          <h2>Double-click. Touch ID. Open.</h2>
+          <p>
+            Double-click the locked item and confirm with Touch ID or your password. The folder
+            opens in Finder like any other. The Touch ID key is protected by the Secure Enclave.
+          </p>
+        </div>
+        <figure class="still">
+          <img src="/stills/beat-4.png" width="960" height="720" loading="lazy" alt="A completed Touch ID ring on the folder, latch lifted, folder open" />
+        </figure>
+      </section>
+
+      <section class="beat" data-beat="4">
+        <div class="copy">
+          <p class="step">Settings</p>
+          <h2>Locks itself again.</h2>
+          <ul class="features">
+            <li><strong>Auto-lock</strong> on sleep, on screen lock and after idle time.</li>
+            <li><strong>Lockout rules</strong> after wrong passwords, configurable.</li>
+            <li><strong>Recovery codes</strong> in case the password is lost.</li>
+            <li><strong>Terminal access refused</strong> while the folder is locked.</li>
+          </ul>
+          <p class="actions">
+            <a class="button" href="#">Download for macOS</a>
+            <a class="button secondary" href="#">Source on GitHub</a>
+          </p>
+        </div>
+        <figure class="still">
+          <img src="/stills/beat-5.png" width="960" height="720" loading="lazy" alt="The open folder at rest, seen from further away" />
+        </figure>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>LatchFold. MIT licence.</span>
+      <a href="#">GitHub</a>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
