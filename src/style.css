@@ -396,19 +396,6 @@ h3 {
   border-top: 1px solid var(--line);
 }
 
-.tag {
-  display: inline-block;
-  margin-left: 0.4rem;
-  padding: 0.05rem 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  vertical-align: 0.1em;
-}
-
 .steps {
   counter-reset: step;
 }
@@ -464,13 +451,18 @@ h3 {
   background: var(--surface);
 }
 
-.notice ul {
+.notice ol {
   margin: 0.9rem 0;
   padding-left: 1.1rem;
 }
 
 .notice li + li {
   margin-top: 0.4rem;
+}
+
+.notice p + pre,
+.notice pre + p {
+  margin-top: 0.9rem;
 }
 
 pre {
