@@ -67,7 +67,7 @@
           <div class="copy">
             <h1>Lock a folder with a password.</h1>
             <p class="lead">
-              LatchFold turns any folder on your Mac into one encrypted item. Open it again with
+              LatchFold turns a folder on your Mac into one encrypted item. Open it again with
               your password or Touch ID.
             </p>
             <p class="actions">
@@ -376,9 +376,12 @@
               correct the whole time.
             </li>
             <li>
-              <strong>Cloud folders.</strong> In iCloud Drive, Dropbox, OneDrive or Google Drive a
-              sync client may upload files while a folder is unlocked. LatchFold detects these
-              locations and warns before locking.
+              <strong>Not for synced folders.</strong> LatchFold refuses to lock folders in iCloud
+              Drive (including Desktop and Documents when they sync to iCloud), OneDrive, Dropbox,
+              Google Drive and other synced folders. Sync clients change files while they are being
+              locked and create conflicting copies, and an encrypted image in a synced folder can
+              end up half-synced. Move the folder to a place that is not synced, for example your
+              home folder, and lock it there.
             </li>
             <li>
               <strong>Size on disk.</strong> A locked folder is never smaller than about 5 MB on

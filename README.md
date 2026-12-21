@@ -47,7 +47,7 @@ Review screenshots, the video and the measurements are not part of the repositor
 
 The pictures in `public/screens/` are real, not generated:
 
-- **App windows** (`wizard-recovery-codes`, `unlock-panel`, `settings-wrong-password`): the snapshots the app's own end-to-end check draws (`scripts/e2e-check.sh --snapshots` in the app repository, `dist/snapshots/en/`), at 1x. The line under the title showed the temporary folder of that check; it was redrawn as `/…/Documents` by moving the app's own glyphs. The settings picture is cropped, the narrow variant shows the rule rows only.
+- **App windows** (`wizard-recovery-codes`, `unlock-panel`, `settings-wrong-password`): the snapshots the app's own end-to-end check draws (`scripts/e2e-check.sh --snapshots` in the app repository, `dist/snapshots/en/`), at 1x. The line under the title showed the temporary folder of that check; it was redrawn as `/…/Projects` by moving the app's own glyphs. The settings picture is cropped, the narrow variant shows the rule rows only.
 - **Finder** (`finder-before`, `finder-locked`): window captures of a demo folder, cropped to the icons so that no sidebar, toolbar or path is in the picture. The locked item is an empty demo package with the `.latchfold` extension; macOS draws it with the icon of the installed app. Its label was taken from the first capture, because the capturing Mac shows all filename extensions and LatchFold hides this one.
 - **Right-click menu:** drawn in HTML and CSS and labelled as a drawing.
 
