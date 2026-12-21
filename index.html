@@ -63,7 +63,7 @@
           <img class="stage-placeholder" src="/stills/beat-1.webp" alt="" />
         </div>
 
-        <section class="beat" data-beat="0">
+        <section class="beat is-active" data-beat="0">
           <div class="copy">
             <h1>Lock a folder with a password.</h1>
             <p class="lead">
@@ -74,7 +74,21 @@
               <a class="button" href="https://github.com/benjaminmue/latchfold/releases/latest">Download for macOS</a>
               <a class="button secondary" href="https://github.com/benjaminmue/latchfold">View on GitHub</a>
             </p>
-            <p class="note">Free and open source. MIT licence. macOS 14 or later, Apple silicon.</p>
+            <p class="note">macOS 14 or later, Apple silicon.</p>
+            <dl class="hero-facts">
+              <div>
+                <dt>AES-256</dt>
+                <dd>Encrypted by macOS itself, in a disk image.</dd>
+              </div>
+              <div>
+                <dt>Touch ID</dt>
+                <dd>Optional per folder, backed by the Secure Enclave.</dd>
+              </div>
+              <div>
+                <dt>Open source</dt>
+                <dd>Free, MIT licence. Never asks for administrator rights.</dd>
+              </div>
+            </dl>
           </div>
           <figure class="still">
             <img src="/stills/beat-1.webp" width="1440" height="1080" alt="An open blue folder with paper sheets, its amber latch folded back" />
@@ -89,6 +103,29 @@
               Pick a folder in Finder, set a password and save your recovery codes. The folder
               becomes a single locked item with a lock icon.
             </p>
+            <dl class="points">
+              <div>
+                <dt>Password</dt>
+                <dd>At least 12 characters, saved in your password manager.</dd>
+              </div>
+              <div>
+                <dt>Recovery codes</dt>
+                <dd>8 codes, shown once. Each one works a single time.</dd>
+              </div>
+              <div>
+                <dt>Synced folders</dt>
+                <dd>Refused: iCloud Drive, OneDrive, Dropbox, Google Drive.</dd>
+              </div>
+            </dl>
+            <figure class="exhibit exhibit-pair">
+              <div class="mat">
+                <img src="/screens/finder-before.webp" width="420" height="180" loading="lazy" decoding="async" alt="Finder in icon view with three ordinary folders: Contracts, Photos and Tax 2026" />
+              </div>
+              <div class="mat">
+                <img src="/screens/finder-locked.webp" width="420" height="180" loading="lazy" decoding="async" alt="The same Finder view: Tax 2026 is now a single item with the LatchFold icon" />
+              </div>
+              <figcaption>Finder before and after locking the demo folder “Tax 2026”.</figcaption>
+            </figure>
           </div>
           <figure class="still">
             <img src="/stills/beat-2.webp" width="1440" height="1080" loading="lazy" alt="The folder closed, the amber latch down and a padlock clicked shut through its staple" />
@@ -103,6 +140,34 @@
               The contents live in an encrypted disk image created by macOS itself (AES-256, APFS
               sparse bundle). Its key is sealed with your password through Argon2id.
             </p>
+            <figure class="exhibit keys">
+              <div class="keys-flow">
+                <ul class="keys-slots">
+                  <li><strong>Password</strong><span>through Argon2id</span></li>
+                  <li><strong>8 recovery codes</strong><span>one slot each</span></li>
+                  <li><strong>Touch ID</strong><span>Secure Enclave key</span></li>
+                </ul>
+                <span class="keys-link keys-bracket"></span>
+                <p class="keys-node"><strong>Folder key</strong><span>random, 256-bit</span></p>
+                <span class="keys-link"></span>
+                <p class="keys-node"><strong>Disk image</strong><span>AES-256, by macOS</span></p>
+              </div>
+              <figcaption>Every key slot is sealed with AES-256-GCM. Any one of them opens the folder key.</figcaption>
+            </figure>
+            <dl class="points">
+              <div>
+                <dt>Argon2id</dt>
+                <dd>Key derivation with 256 MiB memory and 3 passes.</dd>
+              </div>
+              <div>
+                <dt>Wrong passwords</dt>
+                <dd>The Standard rule blocks for 1 hour after 5 tries.</dd>
+              </div>
+              <div>
+                <dt>While locked</dt>
+                <dd>Terminal or any other tool only sees ciphertext.</dd>
+              </div>
+            </dl>
           </div>
           <figure class="still">
             <img src="/stills/beat-3.webp" width="1440" height="1080" loading="lazy" alt="The locked folder with its padlock and an AES-256 plate on the front" />
@@ -115,8 +180,30 @@
             <h2>Double-click. Touch ID. Open.</h2>
             <p>
               Double-click the locked item and confirm with Touch ID or your password. The folder
-              opens in Finder like any other. The Touch ID key is protected by the Secure Enclave.
+              opens at its own location, with the same name and path as before.
             </p>
+            <div class="split">
+              <dl class="points">
+                <div>
+                  <dt>Touch ID</dt>
+                  <dd>Optional, enabled per folder. Its key is protected by the Secure Enclave.</dd>
+                </div>
+                <div>
+                  <dt>Password</dt>
+                  <dd>Always works, also after a fingerprint was added or removed.</dd>
+                </div>
+                <div>
+                  <dt>Recovery code</dt>
+                  <dd>Each of the 8 codes works once.</dd>
+                </div>
+              </dl>
+              <figure class="exhibit exhibit-panel">
+                <div class="mat">
+                  <img src="/screens/unlock-panel.webp" width="440" height="300" loading="lazy" decoding="async" alt="LatchFold panel “Unlock Tax 2026” with the button Unlock with Touch ID, a password field and the link Use recovery code" />
+                </div>
+                <figcaption>The unlock panel.</figcaption>
+              </figure>
+            </div>
           </div>
           <figure class="still">
             <img src="/stills/beat-4.webp" width="1440" height="1080" loading="lazy" alt="The folder open again, with a confirmed Touch ID button on the front" />
@@ -127,15 +214,33 @@
           <div class="copy">
             <p class="step">Settings</p>
             <h2>Locks itself again.</h2>
-            <ul class="features">
-              <li><strong>Auto-lock</strong> on sleep, on screen lock and after idle time.</li>
-              <li><strong>Lockout rules</strong> after wrong passwords, configurable.</li>
-              <li><strong>Recovery codes</strong> in case the password is lost.</li>
-              <li><strong>Encrypted at rest:</strong> Terminal or any other tool only sees ciphertext while the folder is locked.</li>
-            </ul>
+            <p>
+              An unlocked folder does not stay open by accident. Sleep, screen lock, restart and
+              logout always lock it.
+            </p>
+            <dl class="points">
+              <div>
+                <dt>Auto-lock</dt>
+                <dd>Also after a set number of minutes once the folder is no longer in use.</dd>
+              </div>
+              <div>
+                <dt>Lockout rules</dt>
+                <dd>Standard, Escalating or your own stages after wrong passwords.</dd>
+              </div>
+              <div>
+                <dt>Settings window</dt>
+                <dd>Opens only with the app password or Touch ID.</dd>
+              </div>
+            </dl>
+            <figure class="exhibit exhibit-settings">
+              <div class="mat">
+                <img src="/screens/settings-auto-lock.webp" width="400" height="100" loading="lazy" decoding="async" alt="LatchFold settings, section Auto-lock: two options that are always on, for sleep or screen lock and for restart, shutdown and logout, and a ticked option to lock after the folder is no longer in use for 5 minutes" />
+              </div>
+              <figcaption>The auto-lock options in the settings window.</figcaption>
+            </figure>
             <p class="actions">
               <a class="button" href="https://github.com/benjaminmue/latchfold/releases/latest">Download for macOS</a>
-              <a class="button secondary" href="https://github.com/benjaminmue/latchfold">Source on GitHub</a>
+              <a class="button secondary" href="https://github.com/benjaminmue/latchfold">View on GitHub</a>
             </p>
           </div>
           <figure class="still">
@@ -444,7 +549,7 @@
           </div>
           <p class="actions">
             <a class="button" href="https://github.com/benjaminmue/latchfold/releases/latest">Download for macOS</a>
-            <a class="button secondary" href="https://github.com/benjaminmue/latchfold">Source on GitHub</a>
+            <a class="button secondary" href="https://github.com/benjaminmue/latchfold">View on GitHub</a>
           </p>
         </section>
       </div>

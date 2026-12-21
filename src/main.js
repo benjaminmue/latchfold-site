@@ -10,6 +10,8 @@ const stage = document.getElementById('stage');
 const sections = Array.from(document.querySelectorAll('.beat'));
 const wide = window.matchMedia('(min-width: 900px)');
 const coarse = window.matchMedia('(pointer: coarse)');
+// Window large enough for the pinned story (same query as in style.css).
+const pinned = window.matchMedia('(min-width: 1100px) and (min-height: 740px)');
 const stillParam = new URLSearchParams(window.location.search).get('still');
 const captureMode = stillParam !== null;
 const ogMode = stillParam === 'og';
@@ -47,11 +49,23 @@ function getLayout() {
 }
 
 // Mark the section that belongs to the current pose; the CSS fades and
-// lifts its text in. Around a transition two sections are active.
+// lifts its text in. In the pinned story all texts share one place, so
+// exactly one section is active. Otherwise the texts scroll past and two
+// are active around a transition.
 function revealSections(progress) {
+  const current = Math.round(progress);
   sections.forEach((section, i) => {
-    section.classList.toggle('is-active', Math.abs(progress - i) < 0.62);
+    const active = pinned.matches ? i === current : Math.abs(progress - i) < 0.62;
+    section.classList.toggle('is-active', active);
   });
+}
+
+// Keyboard focus on a link in a text that is not shown (pinned story):
+// scroll to its beat, which shows the text.
+function showFocusedBeat(event) {
+  const index = sections.indexOf(event.target.closest('.beat'));
+  if (index < 0 || !pinned.matches || sections[index].classList.contains('is-active')) return;
+  window.scrollTo(0, sections[index].offsetTop - sections[0].offsetTop);
 }
 
 function fallBackToStills(error) {
@@ -169,6 +183,10 @@ async function initScene() {
 }
 
 if (root.classList.contains('mode-3d')) {
+  // Show the text of the beat at the current scroll position right away,
+  // also after a reload further down the page.
+  if (!captureMode) revealSections(scrollProgress());
+  story.addEventListener('focusin', showFocusedBeat);
   // Lazy init: let the text paint first, then load three.js.
   const start = () => initScene();
   if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 1200 });

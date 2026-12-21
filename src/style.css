@@ -10,6 +10,8 @@
   --code-bg: #e9e9ee;
   --focus: #1f6fd0;
   --menu-highlight: #1f6fd0;
+  /* Lines of the key diagram: a quiet tone of the text colour. */
+  --rule: color-mix(in srgb, var(--fg) 34%, var(--bg));
   --stage-height: 46svh;
   --gutter: clamp(1.5rem, 7vw, 7rem);
   color-scheme: light dark;
@@ -208,8 +210,7 @@ h3 {
   line-height: 1.3;
 }
 
-.copy p,
-.features {
+.copy p {
   margin: 0 0 1.25rem;
   color: var(--muted);
 }
@@ -238,21 +239,141 @@ h3 {
   font-size: 0.85rem;
 }
 
-.features {
-  list-style: none;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-
-.features li {
-  padding: 0.7rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.features strong,
 .facts strong {
   color: var(--fg);
   font-weight: 600;
+}
+
+/* Facts under a beat's paragraph: term and one line of explanation. */
+
+.points,
+.hero-facts {
+  margin: 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.95rem;
+}
+
+.points {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.points dt,
+.hero-facts dt {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.points dd,
+.hero-facts dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.hero-facts {
+  display: grid;
+  gap: 0.9rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.hero-facts dt {
+  margin-bottom: 0.15rem;
+}
+
+/* One exhibit per beat: what is on screen at that moment, or the key
+   diagram for the step that has nothing to show. */
+
+.exhibit {
+  margin: 1.5rem 0 0;
+}
+
+.exhibit .mat {
+  padding: 0.85rem;
+}
+
+.exhibit .mat img {
+  width: 100%;
+}
+
+.exhibit figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.exhibit-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 0.75rem;
+}
+
+.exhibit-pair figcaption {
+  grid-column: 1 / -1;
+}
+
+.exhibit-panel {
+  max-width: 17rem;
+}
+
+.exhibit-settings {
+  max-width: 23rem;
+}
+
+.split {
+  display: grid;
+  gap: 0 1.75rem;
+}
+
+/* Key diagram: three kinds of key slot open one folder key, which opens
+   the disk image. Stacked on narrow screens, a row from 640px. */
+
+.keys {
+  margin-bottom: 1.5rem;
+}
+
+.keys-flow {
+  display: grid;
+  justify-items: stretch;
+}
+
+.keys-slots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.keys-slots li,
+.keys-node {
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.keys strong,
+.keys span {
+  display: block;
+}
+
+.keys strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.keys-flow span {
+  color: var(--muted);
+}
+
+.keys-flow .keys-link {
+  justify-self: center;
+  width: 1px;
+  height: 0.9rem;
+  background: var(--rule);
 }
 
 .still {
@@ -342,9 +463,9 @@ h3 {
 }
 
 .block {
-  max-width: 76rem;
+  max-width: calc(84rem + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 4rem 1.5rem;
+  padding: 3.25rem 1.5rem;
   scroll-margin-top: 1rem;
 }
 
@@ -354,7 +475,7 @@ h3 {
 
 .block-head {
   max-width: 38rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: 2rem;
 }
 
 .block-head p:not(.step) {
@@ -632,6 +753,41 @@ pre {
 /* Medium and wide layouts ------------------------------------------------ */
 
 @media (min-width: 640px) {
+  .keys-flow {
+    grid-template-columns: minmax(0, 1fr) 1.6rem minmax(0, 1fr) 1.1rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .keys-flow .keys-link {
+    justify-self: stretch;
+    width: auto;
+    height: 1px;
+  }
+
+  /* Bracket that gathers the three slots into one line: its box spans
+     from the middle of the first slot to the middle of the last. */
+  .keys-flow .keys-bracket {
+    position: relative;
+    align-self: stretch;
+    height: auto;
+    margin: 1.55rem 0;
+    border: 1px solid var(--rule);
+    border-left: 0;
+    border-radius: 0 6px 6px 0;
+    background: none;
+    width: 50%;
+  }
+
+  .keys-flow .keys-bracket::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: var(--rule);
+  }
+
   .grid,
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -672,7 +828,38 @@ pre {
   }
 
   .copy {
-    max-width: min(30rem, 36vw);
+    max-width: min(34rem, 39vw);
+  }
+
+  .copy > p:not(.step, .note, .actions) {
+    font-size: 1.06rem;
+  }
+
+  .copy > .lead {
+    font-size: 1.25rem;
+  }
+
+  .points > div {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 0 1rem;
+  }
+
+  .hero-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .split {
+    grid-template-columns: minmax(0, 1fr) 15rem;
+    align-items: start;
+  }
+
+  .split .points > div {
+    display: block;
+  }
+
+  .split .exhibit {
+    margin-top: 0;
   }
 
   .still {
@@ -695,7 +882,7 @@ pre {
   }
 
   .block {
-    padding: 6rem var(--gutter);
+    padding: 4.5rem var(--gutter);
   }
 
   .grid {
@@ -735,6 +922,65 @@ pre {
   .shot-menu .mat {
     flex: none;
     min-height: 14rem;
+  }
+}
+
+/* Pinned story: on a wide and tall enough window the text of every beat
+   sits at the same place, centred beside the folder, and only the text of
+   the current beat is shown. The sections themselves are then empty
+   scroll distance. In narrower or lower windows the text scrolls past as
+   before, so nothing can be cut off. The same query is used in
+   src/main.js. */
+
+@media screen and (min-width: 1100px) and (min-height: 740px) {
+  .mode-3d .beat .copy {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: var(--gutter);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(34rem, 39vw);
+    padding: 4.5rem 0 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .mode-3d .beat.is-active .copy {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.4s ease 0.2s;
+  }
+
+  .mode-3d .beat .copy > * {
+    flex: none;
+  }
+
+  .mode-3d.reveal .beat .copy > * {
+    opacity: 1;
+    transform: translateY(10px);
+  }
+
+  .mode-3d.reveal .beat.is-active .copy > * {
+    transform: none;
+    transition-delay: 0.2s;
+  }
+}
+
+/* Pinned story in a low window: the captions and the second list of the
+   tallest beat are left out so the text still fits. */
+
+@media screen and (min-width: 1100px) and (max-width: 1365.98px) and (min-height: 740px) and (max-height: 879px),
+  screen and (min-width: 1366px) and (min-height: 740px) and (max-height: 759px) {
+  .mode-3d .exhibit figcaption,
+  .mode-3d .keys + .points {
+    display: none;
+  }
+
+  .mode-3d .keys {
+    margin-bottom: 0;
   }
 }
 
